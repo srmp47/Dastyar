@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Personal Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar-left">
+            <header>
+                <p>تقویم</p>
+            </header>
+            <div class="calendar">
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav cal-prev" aria-label="ماه قبل">◀</button>
+                    <div class="cal-title" id="cal-title">ماه سال</div>
+                    <button type="button" class="cal-nav cal-next" aria-label="ماه بعد">▶</button>
+                </div>
+                <div class="calendar-controls">
+                    <button type="button" class="cal-today" id="cal-today">امروز</button>
+                    <button type="button" class="cal-toggle" id="cal-toggle">تقویم شمسی</button>
+                </div>
+                <div class="weekday-row" id="weekday-row">
+                    <div>ش</div>
+                    <div>ی</div>
+                    <div>د</div>
+                    <div>س</div>
+                    <div>چ</div>
+                    <div>پ</div>
+                    <div>ج</div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="تقویم ماهانه"></div>
+            </div>
+        </aside>
+        <main class="content">
+            <header>
+                <p>دسترسی سریع</p>
+            </header>
+            <div class="search-box">
+                <div class="search-inner">
+                  <input type="text" placeholder="search or enter address" />
+                  <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                  </button>
+                </div>
+             </div>
+            <div class="quick_access" role="list">
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+                <div class="link" role="listitem" aria-label="افزودن">
+                    <span class="link-label">+</span>
+                    <button class="link-delete" aria-label="حذف میان‌بر">×</button>
+                    <button class="link-edit" aria-label="ویرایش میان‌بر">✎</button>
+                </div>
+            </div>
+        </main>
+        <aside class="sidebar-right">
+            <header>
+                <p>یادداشت‌های من</p>
+            </header>
+            <div id="selected-date-display" class="selected-date-display" aria-live="polite"></div>
+            <button id="filter-by-date">مشاهده یادداشت‌های تاریخ انتخابی</button>
+            <section class="notes-section">
+                <h3 class="notes-title">یادداشت جدید</h3>
+                <form id="note-form" class="note-form" action="#" onsubmit="return false;">
+                    <input id="note-title" type="text" placeholder="عنوان" aria-label="عنوان یادداشت" />
+                    <textarea id="note-body" placeholder="متن یادداشت" aria-label="متن یادداشت"></textarea>
+                    <div class="note-form-actions">
+                        <button id="add-note" type="button">افزودن یادداشت</button>
+                    </div>
+                </form>
+
+                <div class="notes-list-wrapper">
+                    <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <div id="date-notes-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-date-title">یادداشت‌های تاریخ</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="date-notes-form">
+                    <input type="text" id="date-note-title" placeholder="عنوان یادداشت" />
+                    <textarea id="date-note-body" placeholder="متن یادداشت"></textarea>
+                    <button id="add-date-note">افزودن یادداشت</button>
+                </div>
+                <div class="date-notes-list">
+                    <h4>یادداشت‌های این تاریخ</h4>
+                    <ul id="date-specific-notes"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-note-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="view-note-title">عنوان یادداشت</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="view-note-body">متن یادداشت...</p>
+                <div id="view-note-date" class="view-note-date"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
